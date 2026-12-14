@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -9,3 +9,8 @@ mkdirSync(outputDir, { recursive: true });
 const entryPath = join(outputDir, 'entry.txt');
 writeFileSync(entryPath, entryText, 'utf8');
 
+// Read-back validation: the file on disk must be byte-identical to the entry text.
+const written = readFileSync(entryPath, 'utf8');
+if (written !== entryText) {
+  throw new Error('entry.txt read-back does not match the entry text');
+}
